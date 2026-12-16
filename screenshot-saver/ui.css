@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; margin: 0; }
+h1 { font-size: 15px; margin: 0 0 10px; }
+h2 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #57606a; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
+button:hover { background: #eef1f4; }
+button:disabled { opacity: .6; cursor: progress; }
+button.primary { width: 100%; padding: 9px; background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+button.primary:hover { background: #1d4ed8; }
+button.link { border: 0; background: none; color: #2563eb; padding: 0 4px; }
+input[type=text], input[type=number], select { font: inherit; padding: 5px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+input[type=text] { flex: 1; min-width: 0; }
+input[type=number] { width: 70px; }
+a { color: #2563eb; }
+.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.value { font-weight: 600; word-break: break-all; }
+.hint { color: #57606a; font-size: 12px; margin: 4px 0; }
+.status { min-height: 1.2em; margin: 8px 0 0; font-size: 12px; word-break: break-all; }
+.status.ok { color: #16a34a; }
+.status.err { color: #dc2626; }
+[hidden] { display: none !important; }
+
+.popup { width: 300px; padding: 14px; }
+.popup .dest { display: flex; flex-direction: column; margin-bottom: 10px; padding: 8px 10px; background: #f6f8fa; border-radius: 6px; }
+.popup .label { font-size: 11px; color: #57606a; }
+.popup .row { justify-content: space-between; margin-top: 10px; }
+
+.options { max-width: 620px; margin: 32px auto; padding: 0 20px; }
+.options section { border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.options .radio, .options .check { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
+.options .sub { margin: 4px 0 10px 24px; }
+.options label[for] { min-width: 52px; }

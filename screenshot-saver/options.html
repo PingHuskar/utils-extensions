@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Screenshot Saver – Settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>Screenshot Saver</h1>
+
+  <section>
+    <h2>Where to save</h2>
+    <label class="radio"><input type="radio" name="mode" value="folder"> Any folder on this computer</label>
+    <div class="sub" data-for="folder">
+      <div class="row">
+        <button id="pick">Choose folder…</button>
+        <span id="folderName" class="value"></span>
+        <button id="forget" class="link">Forget</button>
+      </div>
+      <p class="hint">Chrome may ask again to allow editing this folder after a restart; clicking Capture in the popup asks for you.
+        System folders (like the root of your home folder) cannot be picked.</p>
+    </div>
+
+    <label class="radio"><input type="radio" name="mode" value="downloads"> A folder inside Downloads</label>
+    <div class="sub" data-for="downloads">
+      <div class="row">
+        <span class="value">Downloads/</span>
+        <input id="subfolder" type="text" placeholder="Screenshots">
+      </div>
+      <label class="check"><input id="askEachTime" type="checkbox"> Ask where to save each time</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>File</h2>
+    <div class="row">
+      <label for="template">Name</label>
+      <input id="template" type="text">
+    </div>
+    <p class="hint">Use {host}, {title}, {date}, {time}. Preview: <code id="preview"></code></p>
+    <div class="row">
+      <label for="format">Format</label>
+      <select id="format">
+        <option value="png">PNG (lossless)</option>
+        <option value="jpeg">JPEG (smaller)</option>
+      </select>
+      <label for="quality" class="jpeg-only">Quality</label>
+      <input id="quality" class="jpeg-only" type="number" min="1" max="100">
+    </div>
+  </section>
+
+  <section>
+    <h2>Shortcut</h2>
+    <p class="hint">Default is <kbd>Alt+Shift+S</kbd>. Change it at <a href="#" id="shortcuts">chrome://extensions/shortcuts</a>.</p>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

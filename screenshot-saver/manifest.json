@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Screenshot Saver",
+  "version": "1.0.0",
+  "description": "Screenshot the visible part of the current page and save it straight into a folder you choose.",
+  "permissions": ["activeTab", "storage", "downloads"],
+  "icons": {"16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+    "default_title": "Screenshot Saver"
+  },
+  "background": {"service_worker": "background.js"},
+  "options_page": "options.html",
+  "commands": {
+    "take-screenshot": {
+      "suggested_key": {"default": "Alt+Shift+S"},
+      "description": "Take a screenshot and save it"
+    }
+  }
+}
