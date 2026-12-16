@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 260px; margin: 0; padding: 14px; font: 13px Roboto, Arial, sans-serif; background: #0f0f0f; color: #f1f1f1; }
+    h1 { font-size: 15px; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: #aaa; line-height: 1.4; }
+    button { width: 100%; padding: 9px; border: 0; border-radius: 18px; background: #3ea6ff; color: #0f0f0f; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #3f3f3f; color: #888; cursor: default; }
+    #msg { margin-top: 10px; color: #ff8a80; }
+  </style>
+</head>
+<body>
+  <h1>Pinned Comment Exporter</h1>
+  <p>Collects the pinned comment on this video plus every reply, then lets you download JSON, CSV or TXT.</p>
+  <button id="run">Export pinned comment</button>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
