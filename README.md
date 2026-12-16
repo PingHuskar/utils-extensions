@@ -11,6 +11,7 @@ A collection of small Chromium (Manifest V3) browser extensions for everyday uti
 | [RepoQR](RepoQR/) | Shows a locally generated QR code above a GitHub repository's About section that points to the repo's website. |
 | [RepoParty](RepoParty/) | Makes GitHub's empty-repo Quick setup page fun: confetti, a rocket mascot, and click-to-copy command lines. |
 | [screenshot-saver](screenshot-saver/) | Screenshots the visible part of the current page and saves it to a folder you choose (any folder, or a subfolder of Downloads), from the popup or `Alt+Shift+S`. |
+| [yt-pinned-comment-exporter](yt-pinned-comment-exporter/) | Exports a YouTube video's pinned comment and all of its replies to JSON, CSV or TXT. |
 | [orange-filter-extension](orange-filter-extension/) | Overlays a translucent orange tint on every page. Manifest V2; the popup toggle is not wired up yet. |
 
 ## Install (any extension)
@@ -51,6 +52,24 @@ See [copy-and-mark/README.md](copy-and-mark/README.md).
 
 See [RepoQR/README.md](RepoQR/README.md).
 
+### screenshot-saver
+
+- Captures the visible part of the current tab from the popup or with `Alt+Shift+S`.
+- Saves to any folder you pick, or to a subfolder of Downloads.
+- File name template (`{host}`, `{title}`, `{date}`, `{time}`), PNG or JPEG; existing files are never overwritten.
+- Permissions: `activeTab`, `downloads`, `storage`.
+
+See [screenshot-saver/README.md](screenshot-saver/README.md).
+
+### yt-pinned-comment-exporter
+
+- Click the icon on any YouTube video (watch, Shorts or live) to export the pinned comment and every reply.
+- Download as JSON, CSV (UTF-8 with BOM, opens cleanly in Excel and Google Sheets) or TXT.
+- Uses YouTube's own comment API from the page, signed out; only public data.
+- Permissions: `activeTab`, `scripting`, and access to `youtube.com`.
+
+See [yt-pinned-comment-exporter/README.md](yt-pinned-comment-exporter/README.md).
+
 ## Repository layout
 
 ```text
@@ -60,5 +79,6 @@ utils-extensions/
 ├── RepoQR/       # GitHub repo QR code
 ├── RepoParty/    # fun empty-repo Quick setup page
 ├── screenshot-saver/ # screenshot to a chosen folder
+├── yt-pinned-comment-exporter/ # YouTube pinned comment + replies export
 └── orange-filter-extension/   # orange page tint (MV2)
 ```
