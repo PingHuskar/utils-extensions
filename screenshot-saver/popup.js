@@ -25,12 +25,9 @@ async function init() {
 
 async function capture() {
   if ($('capture').dataset.needsFolder) return chrome.runtime.openOptionsPage();
-  $('capture').disabled = true;
-  setStatus('Capturing…');
-  try {
+  await run(async () => {
     const settings = await getSettings();
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (isRestricted(tab.url)) throw new Error('restricted');
+    const tab = await currentTab();
 
     let handle = null;
     if (settings.mode === 'folder') {
@@ -52,13 +49,39 @@ async function capture() {
       const where = await saveToDownloads(dataUrl, filename, settings);
       setStatus(settings.askEachTime ? 'Choose where to save…' : `Saved ${where}`, 'ok');
     }
+  });
+}
+
+// Copies without saving, so it works even when no folder is chosen.
+async function copy() {
+  await run(async () => {
+    const tab = await currentTab();
+    // Always PNG: the clipboard does not accept JPEG.
+    const blob = await dataUrlToBlob(await captureTab(tab, { format: 'png' }));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    setStatus('Copied to clipboard', 'ok');
+  });
+}
+
+async function currentTab() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (isRestricted(tab.url)) throw new Error('restricted');
+  return tab;
+}
+
+// Runs a capture action with the buttons disabled and errors shown in the status line.
+async function run(action) {
+  $('capture').disabled = $('copy').disabled = true;
+  setStatus('Capturing…');
+  try {
+    await action();
   } catch (e) {
     const msg = /restricted|Cannot access|cannot be scripted|activeTab|chrome:\/\//i.test(e.message)
       ? 'This page cannot be captured (browser pages and the Web Store are blocked).'
       : e.message;
     setStatus(msg, 'err');
   } finally {
-    $('capture').disabled = false;
+    $('capture').disabled = $('copy').disabled = false;
   }
 }
 
@@ -68,5 +91,6 @@ function isRestricted(url = '') {
 }
 
 $('capture').addEventListener('click', capture);
+$('copy').addEventListener('click', copy);
 $('settings').addEventListener('click', (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); });
 init();

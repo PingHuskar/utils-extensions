@@ -5,6 +5,7 @@ Screenshot the visible part of the current page and save it straight into a fold
 ## Use
 
 - Click the toolbar icon, then **Capture visible area**. Or press `Alt+Shift+S` (change it at `chrome://extensions/shortcuts`).
+- Click **Copy to clipboard** in the popup to copy the screenshot instead of saving it, ready to paste. No folder needed; it is always copied as PNG.
 - The popup shows where the file went.
 
 ## Settings (popup → *Change folder & settings*)

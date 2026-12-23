@@ -10,7 +10,7 @@ A collection of small Chromium (Manifest V3) browser extensions for everyday uti
 | [CopyHeader](CopyHeader/) | Stores key-value variables, copies them with one click, and keeps a copy history. Also runs saved CSS selectors against the current page and copies the result. |
 | [RepoQR](RepoQR/) | Shows a locally generated QR code above a GitHub repository's About section that points to the repo's website. |
 | [RepoParty](RepoParty/) | Makes GitHub's empty-repo Quick setup page fun: confetti, a rocket mascot, and click-to-copy command lines. |
-| [screenshot-saver](screenshot-saver/) | Screenshots the visible part of the current page and saves it to a folder you choose (any folder, or a subfolder of Downloads), from the popup or `Alt+Shift+S`. |
+| [screenshot-saver](screenshot-saver/) | Screenshots the visible part of the current page and saves it to a folder you choose (any folder, or a subfolder of Downloads), from the popup or `Alt+Shift+S`. Can also copy it to the clipboard from the popup. |
 | [yt-pinned-comment-exporter](yt-pinned-comment-exporter/) | Exports a YouTube video's pinned comment and all of its replies to JSON, CSV or TXT. |
 | [orange-filter-extension](orange-filter-extension/) | Overlays a translucent orange tint on every page. Manifest V2; the popup toggle is not wired up yet. |
 
